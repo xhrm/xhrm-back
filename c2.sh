@@ -951,7 +951,7 @@ getCert() {
     for domain in "${DOMAINS[@]}"; do
         domain_args+=(-d "$domain")
     done
-    ~/.acme.sh/acme.sh --issue "${domain_args[@]}" --keylength ec-256 \
+    ~/.acme.sh/acme.sh --issue "${domain_args[@]}" --keylength ec-384 \
         --pre-hook "systemctl stop nginx" --post-hook "systemctl restart nginx" --standalone
     [[ -f ~/.acme.sh/${DOMAIN}_ecc/ca.cer ]] || {
         colorEcho $RED " 获取证书失败"
