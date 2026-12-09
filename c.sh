@@ -811,7 +811,7 @@ getCert() {
     ~/.acme.sh/acme.sh --upgrade --auto-upgrade >/dev/null 2>&1
     ~/.acme.sh/acme.sh --set-default-ca --server letsencrypt
 
-    ~/.acme.sh/acme.sh --issue -d "$DOMAIN" --keylength ec-256 \
+    ~/.acme.sh/acme.sh --issue -d "$DOMAIN" --keylength ec-384 \
         --pre-hook "systemctl stop nginx" --post-hook "systemctl restart nginx" --standalone
     [[ -f ~/.acme.sh/${DOMAIN}_ecc/ca.cer ]] || {
         colorEcho $RED " 获取证书失败"
